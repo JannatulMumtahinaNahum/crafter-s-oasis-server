@@ -28,6 +28,7 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
     const craftCollection = client.db('craftDB').collection('crafts');
+    const allCraftCollection = client.db('allCraftDB').collection('allCrafts');
 
     app.get('/crafts', async(req, res)=>{
         const cursor = craftCollection.find();
@@ -40,6 +41,14 @@ async function run() {
         const result = await craftCollection.findOne(query);
         res.send(result);
     })
+
+    app.post('/myCraft', async (req, res) => {
+      const addedCraft = req.body;
+      console.log(addedCraft);
+      const result = await allCraftCollection.insertOne(addedCraft);
+      res.send(result);
+  })
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
