@@ -62,6 +62,32 @@ async function run() {
     res.send(result);
 })
 
+app.put('/allCrafts/:id', async(req, res) => {
+  const id = req.params.id;
+  const filter = {_id: new ObjectId(id)}
+  const options = { upsert: true };
+  const updatedCraft = req.body;
+
+  const craft = {
+      $set: {
+           item_name: updatedCraft. item_name, 
+          subcategory_Name: updatedCraft.subcategory_Name, 
+          shortDescription: updatedCraft.shortDescription, 
+          price: updatedCraft.price, 
+          rating: updatedCraft.rating, 
+          customization: updatedCraft.customization, 
+          processing_time: updatedCraft.processing_time,
+          stockStatus: updatedCraft.stockStatus,
+          name: updatedCraft.name,
+          email: updatedCraft.email,
+          photo: updatedCraft.photo
+      }
+  }
+
+  const result = await allCraftCollection.updateOne(filter, craft, options);
+  res.send(result);
+})
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
