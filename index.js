@@ -42,11 +42,17 @@ async function run() {
         res.send(result);
     })
 
-    app.post('/myCraft', async (req, res) => {
+    app.post('/addMyCraft', async (req, res) => {
       const addedCraft = req.body;
       console.log(addedCraft);
       const result = await allCraftCollection.insertOne(addedCraft);
       res.send(result);
+  })
+
+  app.get('/allCrafts', async(req, res)=>{
+    const cursor = allCraftCollection.find();
+    const result = await cursor.toArray();
+    res.send(result);
   })
 
     // Send a ping to confirm a successful connection
