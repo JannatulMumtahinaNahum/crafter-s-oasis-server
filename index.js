@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config();
 const app = express();
 const port = process.env.PORT || 5000 ;
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
@@ -8,11 +9,11 @@ const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 app.use(cors());
 app.use(express.json());
 
-// user: nahum05
-// pass: ItsNahum2004
 
 
-const uri = "mongodb+srv://nahum05:ItsNahum2004@cluster0.jm4qbuh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+
+const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.jm4qbuh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
+
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
 const client = new MongoClient(uri, {
@@ -85,6 +86,13 @@ app.put('/allCrafts/:id', async(req, res) => {
   }
 
   const result = await allCraftCollection.updateOne(filter, craft, options);
+  res.send(result);
+})
+
+app.delete('/allCrafts/:id', async (req, res) => {
+  const id = req.params.id;
+  const query = { _id: new ObjectId(id) }
+  const result = await allCraftCollection.deleteOne(query);
   res.send(result);
 })
 
