@@ -5,7 +5,7 @@ const app = express();
 const port = process.env.PORT || 5000 ;
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
-
+app.use (cors({origin:["http://localhost:5173","https://crafters-oasis.web.app"]})) 
 app.use(cors());
 app.use(express.json());
 
@@ -27,7 +27,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
     const craftCollection = client.db('craftDB').collection('crafts');
     const allCraftCollection = client.db('allCraftDB').collection('allCrafts');
 
